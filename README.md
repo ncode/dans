@@ -51,7 +51,7 @@ To use mirrored or custom dependency images, export these variables before runni
 | PowerDNS | `POWERDNS_IMAGE` | `powerdns/pdns-auth-51:5.1.3` |
 | Redis | `REDIS_IMAGE` | `redis:8.10.2` |
 | CLI tools | `CLI_IMAGE` | `busybox:1.37.0-musl` |
-| Go builder | `GOLANG_IMAGE` | `golang:1.26.5-alpine` (digest-pinned) |
+| Go builder | `GOLANG_IMAGE` | `golang:1.26.11-alpine` (digest-pinned) |
 | Frontend builder | `NODE_IMAGE` | `node:24-alpine` |
 
 The root Compose stack uses each override when it is nonempty; unset or empty variables use the default image. It passes `GOLANG_IMAGE` and `NODE_IMAGE` as Docker build arguments for the Go and frontend stages. DANS still builds locally from this checkout with a checkout-scoped image tag. Direct Docker builds can use the same overrides with `--build-arg`.
@@ -82,7 +82,7 @@ Use `make help` as the authoritative command reference. This table shows which t
 | --- | --- | --- | --- |
 | Evaluate the local service | macOS/Linux, Docker Compose v2, Make | `make up` then `make smoke` | DANS, PostgreSQL, PowerDNS, and the CLI run in Docker |
 | Verify published host access | Evaluation prerequisites plus `curl` and `dig` | `make smoke-host` | HTTP/DNS probes run on the host; the fixture runs in Docker |
-| Native Go work | Go toolchain selected by `go.mod` (`go1.26.5` currently) | `make test`, `make generate-check` | On the host |
+| Native Go work | Go toolchain selected by `go.mod` (`go1.26.11` currently) | `make test`, `make generate-check` | On the host |
 | Frontend work | Node.js 24, npm, and the Playwright Chromium browser | `make frontend`, `make frontend-test` | On the host |
 | Full integration | Docker, `curl`, `dig`, `jq`, `mktemp`, and standard shell tools | `make integration` | The harness and all services use Docker |
 
@@ -158,7 +158,7 @@ DANS_TEST_REDIS_URL=redis://127.0.0.1:56379/0 go test -tags integration ./intern
 docker stop dans-redis-test
 ```
 
-Run `make help` for the authoritative list and description of supported commands. `make generate` uses the pinned Go 1.26.5 toolchain so the compressed API artifact matches CI and release builds. `make frontend` installs the pinned lockfile and rebuilds checked-in embedded assets; rebuild them after changing `web/`. For frontend iteration, `npm --prefix web run dev` serves the console and proxies `/api` to the local DANS service. Install the test browser once with `cd web && npx playwright install chromium`. Production requires only the DANS executable, not Node.js.
+Run `make help` for the authoritative list and description of supported commands. `make generate` uses the pinned Go 1.26.11 toolchain so the compressed API artifact matches CI and release builds. `make frontend` installs the pinned lockfile and rebuilds checked-in embedded assets; rebuild them after changing `web/`. For frontend iteration, `npm --prefix web run dev` serves the console and proxies `/api` to the local DANS service. Install the test browser once with `cd web && npx playwright install chromium`. Production requires only the DANS executable, not Node.js.
 
 ## Production boundary
 

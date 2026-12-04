@@ -50,7 +50,7 @@ The prepared [v0.0.0 release notes](releases/v0.0.0.md) describe the current can
 2. Rehearse with Node.js 24 and the pinned Go toolchain. Keep candidate artifacts and raw logs in private storage:
 
    ```sh
-   export GOTOOLCHAIN=go1.26.5
+   export GOTOOLCHAIN=go1.26.11
    scripts/release_workflow_test.sh
    scripts/release_test.sh
    scripts/release.sh build v0.0.0 dist/v0.0.0
