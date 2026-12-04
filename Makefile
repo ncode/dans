@@ -53,7 +53,7 @@ benchmark-postgres-check:
 	go test -tags=integration ./internal/database ./internal/httpserver -run '^$$' -bench '^Benchmark(Authorize|Authenticate|RuntimeCompatibility|Authorization|DNSAudit|ApplicationPostgres)' -benchtime=1x -benchmem
 
 # Embedded-spec compression must use the same Go toolchain as CI and releases.
-generate: export GOTOOLCHAIN = go1.26.5
+generate: export GOTOOLCHAIN = go1.26.11
 generate: openapi-source-verify
 	go tool sqlc generate -f sqlc.yaml
 	go run ./internal/cmd/openapibundle -source api/openapi/vendor/powerdns-authoritative-5.1.3.yaml -overlay api/openapi/dans-overlay.yaml -output api/openapi/openapi.json

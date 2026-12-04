@@ -7,8 +7,8 @@ and loopback HTTP. These are synthetic workloads, not production capacity tests.
 ## Correctness smokes
 
 ```sh
-GOTOOLCHAIN=go1.26.5 make benchmark-check
-GOTOOLCHAIN=go1.26.5 make benchmark-postgres-check
+GOTOOLCHAIN=go1.26.11 make benchmark-check
+GOTOOLCHAIN=go1.26.11 make benchmark-postgres-check
 ```
 
 The second command requires the repository's test-database environment variable
@@ -39,7 +39,7 @@ expire between connection-churn samples:
 
 ```sh
 for sample in 1 2 3 4 5 6 7 8 9 10; do
-  GOTOOLCHAIN=go1.26.5 go test -p=1 ./internal/identifier ./internal/dnsname ./internal/httpapi ./internal/httpserver ./internal/upstream \
+  GOTOOLCHAIN=go1.26.11 go test -p=1 ./internal/identifier ./internal/dnsname ./internal/httpapi ./internal/httpserver ./internal/upstream \
     -run '^$' -bench '^Benchmark' -benchmem -benchtime=3s -count=1 -cpu=4 || exit
 done > "$BENCHMARK_OUTPUT_DIR/portable-before.txt"
 ```
@@ -54,7 +54,7 @@ with transport errors and retain the expected deletion-outcome assertion.
 Database and complete-request read-only cases:
 
 ```sh
-GOTOOLCHAIN=go1.26.5 go test -p=1 -tags=integration ./internal/database ./internal/httpserver \
+GOTOOLCHAIN=go1.26.11 go test -p=1 -tags=integration ./internal/database ./internal/httpserver \
   -run '^$' -bench '^Benchmark(AuthorizeRRsetBatch|AuthenticatePostgres|RuntimeCompatibilityPostgres|AuthorizationGrants|ApplicationPostgresRead|ApplicationPostgresParallelRead)$' \
   -benchmem -benchtime=3s -count=10 -cpu=4 > "$BENCHMARK_OUTPUT_DIR/postgres-read-before.txt"
 ```
@@ -67,7 +67,7 @@ size derived from the benchmark runner. Every sample begins with the same empty
 audit ledger; real commits are timed and cleanup is excluded.
 
 ```sh
-GOTOOLCHAIN=go1.26.5 go test -p=1 -tags=integration ./internal/database ./internal/httpserver \
+GOTOOLCHAIN=go1.26.11 go test -p=1 -tags=integration ./internal/database ./internal/httpserver \
   -run '^$' -bench '^Benchmark(AuthorizationDeniedWrite|DNSAuditWrite|ApplicationPostgresWrite|ApplicationPostgresParallelWrite)$' \
   -benchmem -benchtime=2000x -count=10 -cpu=4 > "$BENCHMARK_OUTPUT_DIR/postgres-write-before.txt"
 ```
@@ -143,7 +143,7 @@ policy identical when comparing revisions.
 Profile one selected case in a separate run, outside comparison evidence:
 
 ```sh
-GOTOOLCHAIN=go1.26.5 go test ./internal/httpserver -run '^$' \
+GOTOOLCHAIN=go1.26.11 go test ./internal/httpserver -run '^$' \
   -bench '^BenchmarkApplicationStubbed$/^Patch100$' -benchtime=5s -cpu=4 \
   -cpuprofile "$BENCHMARK_OUTPUT_DIR/cpu.out" -memprofile "$BENCHMARK_OUTPUT_DIR/alloc.out" -o "$BENCHMARK_OUTPUT_DIR/httpserver-profile.test"
 go tool pprof -top "$BENCHMARK_OUTPUT_DIR/cpu.out"
@@ -157,8 +157,8 @@ cost; Go CPU profiles alone cannot explain it.
 Run correctness and races independently of performance measurements:
 
 ```sh
-GOTOOLCHAIN=go1.26.5 go test -tags=integration ./internal/database ./internal/httpserver ./internal/upstream ./internal/httpapi ./internal/dnsname ./internal/identifier
-GOTOOLCHAIN=go1.26.5 go test -race -tags=integration ./internal/httpserver \
+GOTOOLCHAIN=go1.26.11 go test -tags=integration ./internal/database ./internal/httpserver ./internal/upstream ./internal/httpapi ./internal/dnsname ./internal/identifier
+GOTOOLCHAIN=go1.26.11 go test -race -tags=integration ./internal/httpserver \
   -run '^TestBenchmark' -bench '^BenchmarkApplicationPostgresParallel' -benchtime=100x -cpu=4
 ```
 
