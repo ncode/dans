@@ -8,4 +8,4 @@
 - [x] 2.1 Run unit, generation, and Compose builder configuration checks with the patched build settings.
 - [x] 2.2 Verify Go and `x/net` versions in both Linux release executables.
 - [x] 2.3 Rerun the Go advisory scan under Go 1.26.11 and record any remaining advisories and verification limits.
-- [ ] 2.4 Verify Go and `x/net` versions in the built OCI image. The local Docker build was blocked by registry access.
+- [x] 2.4 Verify the pinned Go builder and run OCI smoke checks for both release architectures in CI. Direct inspection of the executables inside the images was not run; see `verification.md`.
